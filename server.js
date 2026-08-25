@@ -14,11 +14,11 @@ const upload = multer({storage : multer.memoryStorage()})
 console.log("KEY:", process.env.IMAGEKIT_PRIVATE_KEY);
 
 dbConnect();
-//  app.get("/",(req,res)=>{
-//     res.json({
-//         "server run " : port
-//     })
-//  })
+ app.get("/",(req,res)=>{
+    res.json({
+        "server run " : port
+    })
+ })
 
 app.post("/create", upload.single("Image"), async (req,res) =>{
     console.log(req.file)
