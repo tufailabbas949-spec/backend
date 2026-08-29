@@ -33,7 +33,15 @@ app.post("/create", upload.single("Image"), async (req,res) =>{
         "message" : "post created "
     })
 })
-
+app.delete("/delete/:index", async (req,res)=>{
+    const id = req.params.index
+    await postModle.findOneAndDelete({
+        _id : id
+    })
+    res.status(200).json({
+        "message" : "post deleted"
+    })
+})
 app.get("/posts", async (req,res)=>{
         console.log(req.body)
     const posts = await postModle.find()
