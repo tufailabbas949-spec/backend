@@ -165,8 +165,8 @@ app.post("/login/user", async (req, res) => {
         // 4. Cookie me token save karo
         res.cookie("token", token, {
             httpOnly: true,
-            secure: false,
-            sameSite: "lax"
+            secure: true,
+            sameSite: "none"
         });
 
         // 5. Response
